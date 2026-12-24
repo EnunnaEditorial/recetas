@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KQFcKfEegU0x6buyXjsWDmAJYmGmkCKXzoxJ/gA/VEk=' 'self'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comer rico y con proteína · App</title>
+<meta name="theme-color" content="#1f5a2a">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e8,#14120f);--card:light-dark(#ffffff,#211e1a);--ink:light-dark(#1d2a1f,#f2ede4);--soft:light-dark(#5e6b5f,#b5ad9f);--line:light-dark(#eadfcd,#3a342c);--grn:light-dark(#1f5a2a,#86c98f);--grn2:#2e7d32;--org:#f28a1f;--tint:light-dark(#e1f0d3,#24331f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#1f5a2a;color:#fff;padding:18px 16px 0}
+.top .in{max-width:960px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ffe2c2;font-weight:700}
+.brand h1{font-size:clamp(26px,6vw,38px);font-weight:800;margin-top:4px}
+.lang{background:#ffffff22;border:0;border-radius:10px;height:40px;padding:0 10px;color:#fff}
+.lang option{color:#1d2a1f}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:0;background:none;color:#ffffffcc;padding:12px 14px;font-weight:600;border-radius:12px 12px 0 0;min-height:48px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--grn)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--org);color:#fff;font-size:13px;margin-left:4px}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+</style>
+<header class="top"><div class="in">
+<div class="brand"><div><small>Editorial ENUNNA</small><h1 id="t-title">Comer rico y con proteína</h1></div>
+<select class="lang" id="lang" aria-label="Idioma"><option value="es">ES</option><option value="pt">PT</option><option value="en">EN</option></select></div>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+</div></header>
+
+<style>
+.hint{color:var(--soft);margin:0 0 14px}
+.grp{margin:0 0 16px}
+.grp h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--org);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--grn2);border-color:var(--grn2);color:#fff}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.bar .count{font-weight:700;color:var(--grn)}
+.ghost{border:0;background:none;color:var(--soft);text-decoration:underline;min-height:44px}
+.sec{font-size:22px;color:var(--grn);margin:22px 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.rc{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.rc .cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rc h3{font-size:19px;margin:6px 0 10px;padding-right:62px}
+.rc .p{position:absolute;top:14px;right:14px;background:var(--tint);color:var(--grn);border-radius:12px;padding:4px 8px;font-weight:800;text-align:center;font-size:18px;line-height:1.1}
+.rc .p small{display:block;font-size:10px;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--soft)}
+.miss{margin-top:10px;font-size:14px;font-weight:500}
+.ok{color:var(--grn2)}.no{color:#c0571a}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.search{width:100%;height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:16px;margin-bottom:12px}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:24px;text-align:center;color:var(--soft)}
+</style>
+<main id="view" aria-live="polite"></main>
+<footer class="foot" id="foot"></footer>
+
+<style>
+.foot{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.foot button{border:0;background:none;color:var(--soft);text-decoration:underline;min-height:44px;padding:0}
+dialog{border:0;padding:0;border-radius:22px;width:min(640px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dh{background:#1f5a2a;color:#fff;padding:20px 20px 18px;position:sticky;top:0}
+.dh .cat{color:#ffe2c2;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dh h2{font-size:26px;margin:6px 40px 12px 0}
+.dh .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:#ffffff22;border-radius:999px;padding:4px 10px;font-size:14px}
+.pills .pr{background:var(--org)}
+.db{padding:18px 20px 22px}
+.db h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--org);margin:14px 0 8px}
+.ing{list-style:none;padding:0;margin:0}
+.ing li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.dot.have{background:var(--grn2)}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:0 16px;font-weight:700;background:var(--grn2);color:#fff}
+.btn.o{background:var(--org)}
+.btn.s{background:none;border:2px solid var(--line);color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.shop li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.shop input{width:24px;height:24px;accent-color:var(--grn2)}
+.shop .done{text-decoration:line-through;color:var(--soft)}
+</style>
+<style>.gate{max-width:440px;margin:24px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.gate h2{font-size:22px;color:var(--grn);margin-bottom:10px}.gate label{display:block;font-weight:700;margin-bottom:6px}.gate .search{letter-spacing:.08em;text-transform:uppercase}.gate .btn{width:100%}</style>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const I18N={es:{title:"Comer rico y con proteína",tabs:["Qué tengo","Recetas","Favoritas","Compras"],hint:"Tocá los ingredientes que tenés en casa. Sal, aceite y condimentos se dan por hecho.",sel:n=>n===1?"1 ingrediente marcado":n+" ingredientes marcados",clear:"Borrar todo",can:"Podés hacerlas ya",almost:"Te falta poquito",none:"Marcá algunos ingredientes y te muestro qué podés cocinar.",nothing:"Con esto todavía no sale ninguna receta. Probá sumar huevos, arroz o legumbres.",ready:"Tenés todo",lack:"Te falta: ",prot:"proteína",search:"Buscar receta…",all:"Todas",fast:"Rápidas (20 min o menos)",high:"+25 g de proteína",veg:"Sin carne",nofav:"Todavía no guardaste ninguna. Tocá Guardar dentro de una receta.",noshop:"Tu lista está vacía. Desde una receta, tocá Agregar lo que falta.",ingT:"Ingredientes",stepT:"Preparación",fav:"Guardar",unfav:"Guardada ✓",addShop:"Agregar lo que falta a compras",added:"Agregado ✓",min:"min",serv:n=>n+" porciones",approx:"Gramos de proteína aproximados por porción. Información general: no reemplaza a una nutricionista.",clearShop:"Borrar comprados",close:"Cerrar",cats:{d:"Desayuno y merienda",a:"Almuerzo y cena",s:"Snack",p:"Postre"},groups:["Proteínas","Lácteos","Cereales y legumbres","Verduras y frutas"]}};
+I18N.pt={title:"Comer bem e com proteína",tabs:["O que eu tenho","Receitas","Favoritas","Compras"],hint:"Toque nos ingredientes que você tem em casa. Sal, azeite e temperos já contam.",sel:n=>n===1?"1 ingrediente marcado":n+" ingredientes marcados",clear:"Limpar tudo",can:"Dá para fazer agora",almost:"Falta pouquinho",none:"Marque alguns ingredientes e eu mostro o que você pode cozinhar.",nothing:"Com isso ainda não sai nenhuma receita. Tente adicionar ovos, arroz ou leguminosas.",ready:"Você tem tudo",lack:"Falta: ",prot:"proteína",search:"Buscar receita…",all:"Todas",fast:"Rápidas (até 20 min)",high:"+25 g de proteína",veg:"Sem carne",nofav:"Você ainda não salvou nenhuma. Toque em Salvar dentro de uma receita.",noshop:"Sua lista está vazia. Em uma receita, toque em Adicionar o que falta.",ingT:"Ingredientes",stepT:"Modo de preparo",fav:"Salvar",unfav:"Salva ✓",addShop:"Adicionar o que falta às compras",added:"Adicionado ✓",min:"min",serv:n=>n+" porções",approx:"Gramas de proteína aproximadas por porção. Informação geral: não substitui uma nutricionista.",clearShop:"Apagar comprados",close:"Fechar",cats:{d:"Café da manhã e lanche",a:"Almoço e jantar",s:"Lanchinho",p:"Sobremesa"},groups:["Proteínas","Laticínios","Cereais e leguminosas","Verduras e frutas"]};
+I18N.en={title:"Tasty High-Protein Eating",tabs:["What I have","Recipes","Favorites","Shopping"],hint:"Tap the ingredients you have at home. Salt, oil and spices are assumed.",sel:n=>n===1?"1 ingredient selected":n+" ingredients selected",clear:"Clear all",can:"You can make these now",almost:"Almost there",none:"Select a few ingredients and I'll show you what you can cook.",nothing:"No recipe matches yet. Try adding eggs, rice or legumes.",ready:"You have everything",lack:"Missing: ",prot:"protein",search:"Search recipes…",all:"All",fast:"Quick (20 min or less)",high:"25 g+ protein",veg:"Meat-free",nofav:"No favorites yet. Tap Save inside a recipe.",noshop:"Your list is empty. In a recipe, tap Add missing items.",ingT:"Ingredients",stepT:"Method",fav:"Save",unfav:"Saved ✓",addShop:"Add missing items to shopping",added:"Added ✓",min:"min",serv:n=>n+" servings",approx:"Approximate grams of protein per serving. General information only: not a substitute for a dietitian.",clearShop:"Clear bought items",close:"Close",cats:{d:"Breakfast & snack time",a:"Lunch & dinner",s:"Snack",p:"Dessert"},groups:["Protein","Dairy","Grains & legumes","Vegetables & fruit"]};
+const ING={pt:{huevo:"Ovos",pollo:"Frango",carne_picada:"Carne moída",carne:"Carne bovina",atun:"Atum",merluza:"Merluza",yogur:"Iogurte",leche:"Leite",queso:"Queijo",ricota:"Ricota",avena:"Aveia",arroz:"Arroz",fideos:"Macarrão",pan:"Pão integral",rapiditas:"Tortilhas para wrap",lentejas:"Lentilha",garbanzos:"Grão-de-bico",porotos:"Feijão",mani:"Amendoim",papa:"Batata",batata:"Batata-doce",calabaza:"Abóbora",zapallito:"Abobrinha",espinaca:"Espinafre",brocoli:"Brócolis",cebolla:"Cebola",zanahoria:"Cenoura",morron:"Pimentão",tomate:"Tomate",choclo:"Milho",hojas:"Folhas verdes",palta:"Abacate",limon:"Limão",banana:"Banana",manzana:"Maçã",fruta:"Fruta",frutos_rojos:"Frutas vermelhas",gelatina:"Gelatina sem sabor"},
+en:{huevo:"Eggs",pollo:"Chicken",carne_picada:"Ground beef",carne:"Beef",atun:"Tuna",merluza:"Hake (white fish)",yogur:"Yogurt",leche:"Milk",queso:"Cheese",ricota:"Ricotta",avena:"Oats",arroz:"Rice",fideos:"Pasta",pan:"Wholegrain bread",rapiditas:"Wrap tortillas",lentejas:"Lentils",garbanzos:"Chickpeas",porotos:"Beans",mani:"Peanuts",papa:"Potato",batata:"Sweet potato",calabaza:"Pumpkin",zapallito:"Zucchini",espinaca:"Spinach",brocoli:"Broccoli",cebolla:"Onion",zanahoria:"Carrot",morron:"Bell pepper",tomate:"Tomato",choclo:"Corn",hojas:"Salad greens",palta:"Avocado",limon:"Lemon",banana:"Banana",manzana:"Apple",fruta:"Fruit",frutos_rojos:"Berries",gelatina:"Unflavored gelatin"},es:{huevo:"Huevos",pollo:"Pollo",carne_picada:"Carne picada",carne:"Carne vacuna",atun:"Atún",merluza:"Merluza",yogur:"Yogur",leche:"Leche",queso:"Queso",ricota:"Ricota",avena:"Avena",arroz:"Arroz",fideos:"Fideos",pan:"Pan integral",rapiditas:"Tortillas para wrap",lentejas:"Lentejas",garbanzos:"Garbanzos",porotos:"Porotos",mani:"Maní",papa:"Papa",batata:"Batata",calabaza:"Calabaza",zapallito:"Zapallito",espinaca:"Espinaca",brocoli:"Brócoli",cebolla:"Cebolla",zanahoria:"Zanahoria",morron:"Morrón",tomate:"Tomate",choclo:"Choclo",hojas:"Hojas verdes",palta:"Palta",limon:"Limón",banana:"Banana",manzana:"Manzana",fruta:"Fruta",frutos_rojos:"Frutos rojos",gelatina:"Gelatina sin sabor"}};
+const GROUPS=[["huevo","pollo","carne_picada","carne","atun","merluza"],["yogur","leche","queso","ricota"],["avena","arroz","fideos","pan","rapiditas","lentejas","garbanzos","porotos","mani"],["papa","batata","calabaza","zapallito","espinaca","brocoli","cebolla","zanahoria","morron","tomate","choclo","hojas","palta","limon","banana","manzana","fruta","frutos_rojos","gelatina"]];
+const LEGAL={"es": {"priv": "Privacidad", "terms": "Términos de uso", "pT": "Política de privacidad", "pB": ["Esta app no recolecta, envía ni vende datos personales.", "No tiene registro, cuentas, cookies, publicidad ni herramientas de análisis o de seguimiento.", "Los ingredientes que marcás, tus favoritas y tu lista de compras se guardan solo en tu dispositivo (almacenamiento local del navegador). La app también guarda ahí el acceso, para no pedirte el código cada vez. Podés borrar todo cuando quieras borrando los datos del sitio en tu navegador.", "La app no se conecta a servidores externos: funciona con sus propios archivos.", "El pago lo procesa la plataforma donde compraste (por ejemplo, Hotmart), con su propia política de privacidad. Editorial ENUNNA no recibe ni guarda datos de tarjetas.", "Responsable: Editorial ENUNNA. Consultas: a través de la plataforma de compra. Última actualización: diciembre de 2026."], "tT": "Términos de uso", "tB": ["La app es un bonus para quien compró el ebook «Comer rico y con proteína». Es para uso personal. El código de acceso viene en el ebook y no se puede compartir ni publicar.", "Está prohibido copiar, revender, redistribuir o publicar las recetas, los textos o el diseño, total o parcialmente, sin autorización escrita de Editorial ENUNNA.", "Las recetas son información general para adultos sanos. No reemplazan el consejo de una nutricionista o un médico. Revisá siempre alergias e intolerancias en cada ingrediente. Los gramos de proteína son aproximados.", "Si estás embarazada, amamantando o tenés una enfermedad (renal, diabetes u otra), consultá a un profesional antes de cambiar tu alimentación.", "La app se ofrece tal como está. Editorial ENUNNA no se responsabiliza por el uso indebido de la información ni por reacciones a ingredientes.", "Si no se respetan estos términos, se puede retirar el acceso.", "© 2026 Editorial ENUNNA. Todos los derechos reservados."]}, "pt": {"priv": "Privacidade", "terms": "Termos de uso", "pT": "Política de privacidade", "pB": ["Este app não coleta, envia nem vende dados pessoais.", "Não tem cadastro, contas, cookies, publicidade nem ferramentas de análise ou rastreamento.", "Os ingredientes que você marca, suas favoritas e sua lista de compras ficam salvos só no seu dispositivo (armazenamento local do navegador). O app também guarda ali o acesso, para não pedir o código toda vez. Você pode apagar tudo quando quiser limpando os dados do site no navegador.", "O app não se conecta a servidores externos: funciona com seus próprios arquivos.", "O pagamento é processado pela plataforma onde você comprou (por exemplo, Hotmart), com sua própria política de privacidade. A Editorial ENUNNA não recebe nem guarda dados de cartão.", "Responsável: Editorial ENUNNA. Contato: pela plataforma de compra. Última atualização: dezembro de 2026."], "tT": "Termos de uso", "tB": ["O app é um bônus para quem comprou o ebook «Comer bem e com proteína». É para uso pessoal. O código de acesso vem no ebook e não pode ser compartilhado nem publicado.", "É proibido copiar, revender, redistribuir ou publicar as receitas, os textos ou o design, total ou parcialmente, sem autorização por escrito da Editorial ENUNNA.", "As receitas são informação geral para adultos saudáveis. Não substituem a orientação de uma nutricionista ou médico. Verifique sempre alergias e intolerâncias a cada ingrediente. As gramas de proteína são aproximadas.", "Se você está grávida, amamentando ou tem alguma doença (renal, diabetes ou outra), consulte um profissional antes de mudar sua alimentação.", "O app é oferecido como está. A Editorial ENUNNA não se responsabiliza pelo uso indevido das informações nem por reações a ingredientes.", "Se estes termos não forem respeitados, o acesso pode ser retirado.", "© 2026 Editorial ENUNNA. Todos os direitos reservados."]}, "en": {"priv": "Privacy", "terms": "Terms of use", "pT": "Privacy policy", "pB": ["This app does not collect, send or sell personal data.", "It has no sign-up, accounts, cookies, ads, or analytics or tracking tools.", "The ingredients you select, your favorites and your shopping list are stored only on your device (your browser's local storage). The app also keeps your access there, so you do not need the code every time. You can delete everything at any time by clearing this site's data in your browser.", "The app does not connect to external servers: it runs on its own files.", "Payment is processed by the platform where you bought it (for example, Hotmart), under its own privacy policy. Editorial ENUNNA does not receive or store card details.", "Controller: Editorial ENUNNA. Contact: through the purchase platform. Last updated: December 2026."], "tT": "Terms of use", "tB": ["This app is a bonus for buyers of the ebook “Tasty High-Protein Eating”. It is for personal use. The access code comes with the ebook and may not be shared or published.", "Copying, reselling, redistributing or publishing the recipes, texts or design, in whole or in part, without written permission from Editorial ENUNNA is prohibited.", "The recipes are general information for healthy adults. They are not a substitute for advice from a dietitian or doctor. Always check every ingredient for allergies and intolerances. Protein grams are approximate.", "If you are pregnant, breastfeeding or have a medical condition (kidney disease, diabetes or other), consult a professional before changing your diet.", "The app is provided as is. Editorial ENUNNA is not responsible for misuse of the information or for reactions to ingredients.", "Access may be withdrawn if these terms are not respected.", "© 2026 Editorial ENUNNA. All rights reserved."]}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{return JSON.parse(localStorage.getItem('enunna-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('enunna-'+k,JSON.stringify(v))}catch{}}};
+const auto=(navigator.language||'es').slice(0,2);let lang=st.get('lang',['es','pt','en'].includes(auto)?auto:'es'), tab=0, have=new Set(st.get('have',[])), favs=new Set(st.get('favs',[])), shop=st.get('shop',[]), filt={q:'',cat:'',fast:0,high:0,veg:0};
+const T=()=>I18N[lang]||I18N.es, N=r=>r.name[lang]||r.name.es, IG=k=>(ING[lang]||ING.es)[k]||k;
+const catColor={d:'#f28a1f',a:'#2e7d32',s:'#c96f0e',p:'#b5487a'};
+const missing=r=>r.keys.filter(k=>!have.has(k));
+const save=()=>{st.set('have',[...have]);st.set('favs',[...favs]);st.set('shop',shop)};
+
+
+let R=null,DB=null;
+const G={es:{h:"Ingresá tu código de acceso",p:"Está en tu ebook, en la página del regalo, al lado del código QR.",l:"Código de acceso",b:"Entrar",w:"Abriendo…",e:"Ese código no es correcto. Fijate en la página del regalo de tu ebook.",n:"No se pudo cargar. Revisá tu conexión y probá de nuevo."},
+pt:{h:"Digite seu código de acesso",p:"Está no seu ebook, na página do presente, ao lado do código QR.",l:"Código de acesso",b:"Entrar",w:"Abrindo…",e:"Esse código não está correto. Confira a página do presente do seu ebook.",n:"Não foi possível carregar. Verifique sua conexão e tente de novo."},
+en:{h:"Enter your access code",p:"You will find it in your ebook, on the gift page, next to the QR code.",l:"Access code",b:"Open",w:"Opening…",e:"That code is not correct. Check the gift page of your ebook.",n:"Could not load. Check your connection and try again."}};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),to64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+async function db(){if(!DB){const r=await fetch('datos.json');if(!r.ok)throw 0;DB=await r.json()}return DB}
+async function openWith(raw){const d=await db(),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.i)},k,b64(d.d))))}
+async function derive(code){const d=await db(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(d.s),iterations:d.n},k,256)}
+function lock(){
+  const g=G[lang]||G.es;$('#t-title').textContent=T().title;$('#tabs').innerHTML='';
+  $('#view').innerHTML=`<div class="gate"><h2>${esc(g.h)}</h2><p class="hint">${esc(g.p)}</p><label for="code">${esc(g.l)}</label><input class="search" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20"><button class="btn" id="go">${esc(g.b)}</button><p class="miss no" id="ge" role="alert"></p></div>`;
+  const go=async()=>{
+    const v=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,''),b=$('#go');if(!v||b.disabled)return;
+    b.disabled=true;b.textContent=g.w;$('#ge').textContent='';
+    try{await db()}catch{b.disabled=false;b.textContent=g.b;$('#ge').textContent=g.n;return}
+    try{const raw=await derive(v);R=await openWith(raw);st.set('acc',to64(raw));draw()}
+    catch{R=null;b.disabled=false;b.textContent=g.b;$('#ge').textContent=g.e}
+  };
+  $('#go').onclick=go;$('#code').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function card(r,showMiss){
+  const m=missing(r);
+  const mi=showMiss?`<div class="miss ${m.length?'no':'ok'}">${m.length?esc(T().lack+m.map(IG).join(', ')):esc(T().ready)}</div>`:'';
+  return `<button class="rc" data-id="${r.id}"><span class="cat" style="color:${catColor[r.cat]}">${esc(T().cats[r.cat])}</span><h3>${esc(N(r))}</h3><span class="p">${r.prot} g<small>${esc(T().prot)}</small></span><div class="meta"><span>${r.min} ${esc(T().min)}</span><span>· ${esc(T().serv(r.serv))}</span></div>${mi}</button>`;
+}
+function drawTabs(){
+  const t=T();
+  $('#tabs').innerHTML=t.tabs.map((n,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}">${esc(n)}${i===2&&favs.size?`<span class="n">${favs.size}</span>`:''}${i===3&&shop.filter(s=>!s.done).length?`<span class="n">${shop.filter(s=>!s.done).length}</span>`:''}</button>`).join('');
+  $('#t-title').textContent=t.title;
+}
+function viewHave(){
+  const t=T();
+  let h=`<p class="hint">${esc(t.hint)}</p>`;
+  h+=GROUPS.map((g,i)=>`<div class="grp"><h3>${esc(t.groups[i])}</h3><div class="chips">${g.map(k=>`<button class="chip" aria-pressed="${have.has(k)}" data-k="${k}">${esc(IG(k))}</button>`).join('')}</div></div>`).join('');
+  h+=`<div class="bar"><span class="count">${esc(t.sel(have.size))}</span>${have.size?`<button class="ghost" id="clr">${esc(t.clear)}</button>`:''}</div>`;
+  if(!have.size){h+=`<div class="empty">${esc(t.none)}</div>`;return h}
+  const scored=R.map(r=>({r,m:missing(r).length})).filter(x=>x.m<x.r.keys.length);
+  const ready=scored.filter(x=>x.m===0).sort((a,b)=>b.r.prot-a.r.prot);
+  const near=scored.filter(x=>x.m>0&&x.m<=2).sort((a,b)=>a.m-b.m||b.r.prot-a.r.prot);
+  if(!ready.length&&!near.length)return h+`<div class="empty">${esc(t.nothing)}</div>`;
+  if(ready.length)h+=`<h2 class="sec">${esc(t.can)} (${ready.length})</h2><div class="list">${ready.map(x=>card(x.r,1)).join('')}</div>`;
+  if(near.length)h+=`<h2 class="sec">${esc(t.almost)} (${near.length})</h2><div class="list">${near.map(x=>card(x.r,1)).join('')}</div>`;
+  return h;
+}
+function viewAll(){
+  const t=T();
+  const fs=[['',t.all],['d',t.cats.d],['a',t.cats.a],['s',t.cats.s],['p',t.cats.p]];
+  let h=`<input class="search" id="q" type="search" placeholder="${esc(t.search)}" value="${esc(filt.q)}"><div class="filters">${fs.map(([c,n])=>`<button class="chip" aria-pressed="${filt.cat===c}" data-cat="${c}">${esc(n)}</button>`).join('')}</div><div class="filters">${[['fast',t.fast],['high',t.high],['veg',t.veg]].map(([k,n])=>`<button class="chip" aria-pressed="${!!filt[k]}" data-f="${k}">${esc(n)}</button>`).join('')}</div>`;
+  const q=filt.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const list=R.filter(r=>(!filt.cat||r.cat===filt.cat)&&(!filt.fast||r.min<=20)&&(!filt.high||r.prot>=25)&&(!filt.veg||r.veg)&&(!q||(N(r)+' '+r.ing[lang||'es']).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
+  h+=`<p class="hint">${list.length} / ${R.length}</p><div class="list">${list.map(r=>card(r,0)).join('')}</div>`;
+  return h;
+}
+function viewFav(){const t=T();const l=R.filter(r=>favs.has(r.id));return l.length?`<div class="list">${l.map(r=>card(r,1)).join('')}</div>`:`<div class="empty">${esc(t.nofav)}</div>`}
+function viewShop(){
+  const t=T();
+  if(!shop.length)return `<div class="empty">${esc(t.noshop)}</div>`;
+  return `<ul class="ing shop">${shop.map((s,i)=>`<li><input type="checkbox" id="s${i}" data-s="${i}" ${s.done?'checked':''}><label for="s${i}" class="${s.done?'done':''}">${esc(IG(s.k))}</label></li>`).join('')}</ul><div class="acts"><button class="btn s" id="clrShop">${esc(t.clearShop)}</button></div>`;
+}
+function drawFoot(){const g=LEGAL[lang]||LEGAL.es;$('#foot').innerHTML=`<span>© 2026 Editorial ENUNNA</span><button id="lp">${esc(g.priv)}</button><button id="lt">${esc(g.terms)}</button>`}
+function openLegal(which){const g=LEGAL[lang]||LEGAL.es,t=T(),d=$('#dlg');const ti=which==='p'?g.pT:g.tT,b=which==='p'?g.pB:g.tB;d.innerHTML=`<div class="dh"><span class="cat">Editorial ENUNNA</span><h2>${esc(ti)}</h2><button class="x" id="xx" aria-label="${esc(t.close)}">×</button></div><div class="db"><ul class="steps">${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;d.showModal();$('#xx').onclick=()=>d.close()}
+function draw(){
+  if(!R){drawFoot();lock();return}
+  drawTabs();drawFoot();
+  $('#view').innerHTML=[viewHave,viewAll,viewFav,viewShop][tab]();
+  const q=$('#q');if(q){q.oninput=e=>{filt.q=e.target.value;const p=e.target.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
+}
+function openR(id){
+  const r=R.find(x=>x.id===id);if(!r)return;const t=T();
+  const d=$('#dlg');
+  d.innerHTML=`<div class="dh"><span class="cat">${esc(t.cats[r.cat])}</span><h2>${esc(N(r))}</h2><button class="x" id="xx" aria-label="${esc(t.close)}">×</button><div class="pills"><span class="pr">${r.prot} g ${esc(t.prot)}</span><span>${r.min} ${esc(t.min)}</span><span>${esc(t.serv(r.serv))}</span></div></div>
+  <div class="db"><h3>${esc(t.ingT)}</h3><ul class="ing">${r.keys.map(k=>`<li><span class="dot ${have.has(k)?'have':''}"></span>${esc(IG(k))}</li>`).join('')}</ul><p class="hint" style="margin-top:10px">${esc(r.ing[lang]||r.ing.es)}</p>
+  <h3>${esc(t.stepT)}</h3><ol class="steps">${(r.steps[lang]||r.steps.es).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <div class="acts"><button class="btn" id="fv">${esc(favs.has(r.id)?t.unfav:t.fav)}</button>${missing(r).length?`<button class="btn o" id="ad">${esc(t.addShop)}</button>`:''}</div><p class="note">${esc(t.approx)}</p></div>`;
+  d.showModal();
+  $('#xx').onclick=()=>d.close();
+  $('#fv').onclick=e=>{favs.has(r.id)?favs.delete(r.id):favs.add(r.id);save();e.target.textContent=favs.has(r.id)?t.unfav:t.fav;draw()};
+  const ad=$('#ad');if(ad)ad.onclick=()=>{missing(r).forEach(k=>{if(!shop.some(s=>s.k===k&&!s.done))shop.push({k,done:false})});save();ad.textContent=t.added;ad.disabled=true;draw()};
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,input');if(!b)return;
+  if(b.dataset.t){tab=+b.dataset.t;draw();return}
+  if(b.dataset.k){have.has(b.dataset.k)?have.delete(b.dataset.k):have.add(b.dataset.k);save();draw();return}
+  if(b.id==='clr'){have.clear();save();draw();return}
+  if(b.dataset.cat!==undefined){filt.cat=b.dataset.cat;draw();return}
+  if(b.dataset.f){filt[b.dataset.f]=filt[b.dataset.f]?0:1;draw();return}
+  if(b.dataset.id){openR(+b.dataset.id);return}
+  if(b.dataset.s!==undefined){shop[+b.dataset.s].done=b.checked;save();draw();return}
+  if(b.id==='lp'){openLegal('p');return}
+  if(b.id==='lt'){openLegal('t');return}
+  if(b.id==='clrShop'){shop=shop.filter(s=>!s.done);save();draw();return}
+});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+$('#lang').value=lang;document.documentElement.lang=lang;$('#lang').onchange=e=>{lang=e.target.value;st.set('lang',lang);document.documentElement.lang=lang;draw()};
+(async()=>{const a=st.get('acc',null);if(a){try{R=await openWith(b64(a))}catch{R=null}}draw()})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
